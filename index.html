@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced To-Do List</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-calendar-check"></i> Advanced To-Do List</h1>
+            <button id="darkModeToggle" aria-label="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+        </div>
+        <div class="input-container">
+            <input type="text" id="taskInput" placeholder="Add a new task..." autocomplete="off">
+            <input type="date" id="taskDate" title="Task Date">
+            <input type="time" id="startTime" title="Start Time">
+            <input type="time" id="endTime" title="End Time">
+            <select id="priority" title="Priority">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+            </select>
+            <input type="text" id="category" placeholder="Category (e.g., Work)" autocomplete="off">
+            <select id="repeat" title="Repeat">
+                <option value="none">None</option>
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+            </select>
+            <button onclick="addTask()" aria-label="Add Task"><i class="fas fa-plus"></i></button>
+        </div>
+        <div id="message" class="message"></div>
+        <div class="controls">
+            <input type="text" id="searchInput" placeholder="Search tasks..." autocomplete="off">
+            <div class="tabs">
+                <button class="tab-button active" onclick="showTab('todo')">To-Do Work</button>
+                <button class="tab-button" onclick="showTab('pending')">Pending Work</button>
+                <button class="tab-button" onclick="showTab('calendar')">Calendar View</button>
+            </div>
+        </div>
+        <div class="task-list-container">
+            <ul id="taskList"></ul>
+            <div id="calendar" class="calendar hidden"></div>
+        </div>
+        <div class="stats">
+            <h3>Stats</h3>
+            <p id="completedStats">Completed: 0</p>
+            <p id="pendingStats">Pending: 0</p>
+            <p id="totalStats">Total: 0</p>
+        </div>
+        <button class="view-records" onclick="viewRecords()">View Records</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
